@@ -799,6 +799,12 @@ table.rt td.dsc{color:var(--ink-3);font-size:11.5px;line-height:1.4;max-width:27
       stroke-linecap="round" stroke-linejoin="round">
       <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
     <span id="btnEnviarTxt">Enviar a Autorización</span></button>
+  <button class="btn btn-p" id="btnAvisoAdmin" style="display:none"
+          title="El aviso a Administración no salió: envíalo ahora">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+    Reenviar aviso a Administración</button>
   <button class="btn btn-p" id="btnAvisar" style="display:none"
           title="El aviso al solicitante no salió: envíalo ahora">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -930,6 +936,9 @@ table.rt td.dsc{color:var(--ink-3);font-size:11.5px;line-height:1.4;max-width:27
     <div class="modal-a" style="justify-content:center">
       <button class="btn btn-p" id="sesBtn">Iniciar sesión con Microsoft</button>
     </div>
+    <p style="margin:14px 0 0;font-size:12.5px">
+      <a href="#" id="sesAlt" style="color:var(--ink-3);text-decoration:underline">
+        ¿No funciona? Intentar con una ventana aparte</a></p>
   </div>
 </div>
 
@@ -2918,6 +2927,7 @@ function sincronizarBotones(){
   const decideAdmin = dos && admin && e==='Autorizada';
   ver('#btnDevolver',  decideJefe || decideAdmin);
   ver('#btnAvisar',    dos && typeof avisoPendiente==='function' && avisoPendiente());
+  ver('#btnAvisoAdmin', dos && typeof avisoAdminPendiente==='function' && avisoAdminPendiente());
   ver('#btnRechazar',  decideJefe || (decideAdmin && (sinJefe || !!S.fmt.adminRechaza)));
   const tEnv = $('#btnEnviarTxt');
   if(tEnv) tEnv.textContent = sinJefe ? 'Enviar a Administración' : 'Enviar a Autorización';
@@ -4510,13 +4520,17 @@ async function graphToken(cfg, opts){
       auth:{ clientId:cfg.clientId,
              authority:'https://login.microsoftonline.com/'+cfg.tenantId,
              redirectUri: location.origin + location.pathname },
-      cache:{ cacheLocation:'localStorage' },
+      /* storeAuthStateInCookie: Safari (iPhone) a veces aísla o borra el
+         almacenamiento durante la redirección; con la cookie el estado del
+         inicio de sesión sobrevive al viaje de ida y vuelta a Microsoft. */
+      cache:{ cacheLocation:'localStorage', storeAuthStateInCookie:true },
     });
     await _msalApp.initialize();
     /* Regreso de un inicio de sesión por redirección (celular): MSAL
        termina de procesarlo aquí y deja la cuenta lista. */
     if(_msalApp.handleRedirectPromise){
-      try{ await _msalApp.handleRedirectPromise(); }catch(e){ console.warn(e); }
+      try{ await _msalApp.handleRedirectPromise(); }
+      catch(e){ console.warn(e); window._errorSesion = (e && (e.errorMessage || e.message)) || String(e); }
     }
   }
   // Mail.Send permite avisar a Administración desde el propio portal
@@ -4541,11 +4555,20 @@ async function graphToken(cfg, opts){
      pestaña que no regresa: ahí se inicia sesión por redirección. En
      escritorio se usa la ventana, y si el navegador la bloquea, también
      se recurre a la redirección. */
-  const porRedireccion = req => { _msalApp.loginRedirect(req); return new Promise(()=>{}); };
+  /* Un inicio de sesión que se quedó a medias (la página de Microsoft
+     marcó error y el usuario regresó) deja a MSAL creyendo que sigue en
+     curso y bloquea el siguiente intento. Se limpia antes de reintentar. */
+  const limpiarInteraccion = () => {
+    [sessionStorage, localStorage].forEach(st=>{
+      try{ Object.keys(st).filter(k=>/interaction\.status/.test(k)).forEach(k=>st.removeItem(k)); }catch(e){}
+    });
+  };
+  const porRedireccion = req => { limpiarInteraccion(); _msalApp.loginRedirect(req); return new Promise(()=>{}); };
   const enCelular = window.matchMedia && matchMedia('(pointer:coarse)').matches && innerWidth < 900;
   if(opts.forceLogin || !acc){
     const req = opts.forceLogin ? {scopes, prompt:'login'} : {scopes};
-    if(enCelular) return porRedireccion(req);
+    if(enCelular && !opts.ventana) return porRedireccion(req);
+    limpiarInteraccion();
     try{ acc = (await _msalApp.loginPopup(req)).account; }
     catch(e){
       if(/popup_window_error|empty_window_error|popup.*block/i.test((e && (e.errorCode||e.message))||''))
@@ -5176,6 +5199,38 @@ function copiaJefe(para){
   return para.some(a => a.toLowerCase() === j.toLowerCase()) ? [] : [j];
 }
 
+/* Envía el aviso a Administración y deja constancia en el expediente.
+   Si falla, el jefe (o quien envió, en la Carta Responsiva) ve el botón
+   "Reenviar aviso a Administración" hasta que salga. */
+async function avisarAdministracion(r){
+  try{
+    await enviarAviso(r.H, ligas(r.drive, r.subido));
+    try{ await guardarEnEtapa(etapa(), {avisoAdminEnviado:1, avisoAdminError:''}, {yaValidado:true}); }catch(e){}
+    return { enviado:true };
+  }catch(err){
+    console.error(err);
+    const motivo = err.message || String(err);
+    try{ await guardarEnEtapa(etapa(), {avisoAdminEnviado:0, avisoAdminError:motivo}, {yaValidado:true}); }catch(e){}
+    return { enviado:false, motivo };
+  }
+}
+function avisoAdminPendiente(){
+  const m = S.datos.__meta || {};
+  if(etapa() !== 'Autorizada' || m.avisoAdminEnviado === 1) return false;
+  // Lo reenvía quien lo debió enviar: el jefe, o en la Carta Responsiva el solicitante
+  if(esAdmin()) return true;
+  return S.fmt.sinJefe ? correoCuenta() === String(m.entregadaPor||'').toLowerCase() : esJefe();
+}
+async function reenviarAvisoAdmin(){
+  await conRepositorio(async ()=>{
+    const r = await guardarEnEtapa(etapa(), {}, {yaValidado:true});
+    if(!r) return;
+    const e = await avisarAdministracion(r);
+    if(e.enviado) toast('Aviso enviado a Administración.','ok',6000);
+    else toast('No salió el aviso a Administración: '+e.motivo,'err',9000);
+  }, $('#btnAvisoAdmin'), 'Enviando…');
+}
+
 async function enviarAviso(H, liga){
   liga = liga || {};
   const para = getAvisos(S.fmt.id);
@@ -5231,7 +5286,11 @@ async function enviarAviso(H, liga){
       saveToSentItems:true,
     }),
   });
-  if(!r.ok) throw new Error('aviso HTTP '+r.status);
+  if(!r.ok){
+    let det = '';
+    try{ const j = await r.json(); det = (j.error && (j.error.message || j.error.code)) || ''; }catch(e){}
+    throw new Error('Microsoft respondió '+r.status+(det ? ': '+det : ''));
+  }
 }
 
 /* ── Correo de cierre al solicitante ───────────────────────────────
@@ -5354,8 +5413,15 @@ async function guardarEnEtapa(nuevoEstado, extra, opts){
   const carpeta = rutaCarpeta(S.fmt.id, nuevoEstado);
   await graphAsegurarRuta(drive, H, carpeta);
 
-  const nombre = nombreArchivo('json');
+  /* El nombre del archivo lleva una fecha (en Viáticos, el inicio del viaje).
+     Si el solicitante la cambia al corregir una devolución, el nombre
+     cambiaba y la copia anterior se quedaba en su carpeta: la misma
+     solicitud aparecía dos veces. Ahora el nombre se fija la primera vez
+     que se guarda y se conserva en todas las etapas. */
+  const anterior = previo.archivo || nombreArchivo('json');
+  const nombre   = previo.archivo || nombreArchivo('json');
   const meta = Object.assign({}, previo, {
+    archivo:nombre,
     formato:S.fmt.id, nombre:S.fmt.nombre, folio:S.folio,
     fecha:S.datos.fecha || S.datos.del || hoyISO(),
     version:S.fmt.version,
@@ -5375,7 +5441,7 @@ async function guardarEnEtapa(nuevoEstado, extra, opts){
   // El expediente no debe quedar duplicado en la etapa anterior
   const carpetaAnterior = CARPETA_DE[estadoAnterior];
   if(carpetaAnterior && carpetaAnterior !== CARPETA_DE[nuevoEstado]){
-    try{ await graphQuitarDe(drive, H, S.fmt.id, carpetaAnterior, nombre); }
+    try{ await graphQuitarDe(drive, H, S.fmt.id, carpetaAnterior, anterior); }
     catch(e){ console.error(e); }
   }
 
@@ -5418,13 +5484,10 @@ async function enviarAutorizacion(){
         entregadaEn : new Date().toISOString(),
       }, {yaValidado:true});
       if(!r) return;
-      try{
-        await enviarAviso(r.H, ligas(r.drive, r.subido));
-        toast(`Solicitud ${S.folio} enviada a Administración para su autorización.`,'ok',7000);
-      }catch(err){
-        console.error(err);
-        toast('La solicitud quedó guardada, pero no salió el aviso a Administración.','inf',7500);
-      }
+      const e = await avisarAdministracion(r);
+      if(e.enviado) toast(`Solicitud ${S.folio} enviada a Administración para su autorización.`,'ok',7000);
+      else toast('La solicitud quedó guardada, pero NO salió el aviso a Administración: '+e.motivo+
+                 '. Usa "Reenviar aviso a Administración".','err',10000);
     }, $('#btnEnviar'), 'Enviando…');
     return;
   }
@@ -5474,13 +5537,10 @@ async function autorizarSolicitud(){
     if(sigue){
       const r = await guardarEnEtapa('Autorizada', sello, {yaValidado:true});
       if(!r) return;
-      try{
-        await enviarAviso(r.H, ligas(r.drive, r.subido));
-        toast('Autorizada. Administración ya fue notificada para completarla.','ok',6500);
-      }catch(err){
-        console.error(err);
-        toast('Autorizada, pero no salió el aviso a Administración.','inf',6500);
-      }
+      const e = await avisarAdministracion(r);
+      if(e.enviado) toast('Autorizada. Administración ya fue notificada para completarla.','ok',6500);
+      else toast('Autorizada, pero NO salió el aviso a Administración: '+e.motivo+
+                 '. Usa "Reenviar aviso a Administración".','err',10000);
     }else{
       /* Reembolso sin transporte ni hospedaje: no hay nada que capturar,
          así que la autorización del jefe la deja lista. */
@@ -6485,6 +6545,7 @@ function init(){
   $('#btnRechazar').onclick  = rechazarSolicitud;
   $('#btnDevolver').onclick  = devolverSolicitud;
   $('#btnAvisar').onclick    = reenviarAvisoDecision;
+  $('#btnAvisoAdmin').onclick = reenviarAvisoAdmin;
   // Navegación dentro del repositorio
   $('#navAtras').onclick     = navAtras;
   $('#navAdelante').onclick  = navAdelante;
@@ -6548,12 +6609,18 @@ async function exigirSesion(){
   }catch(e){ /* sin sesión guardada: se pide */ }
 
   gate.classList.add('on');
+  if(window._errorSesion)
+    $('#sesErr').textContent = 'El intento anterior no se completó. Vuelve a intentarlo; si se repite, '+
+      'usa la opción de ventana aparte.';
   return new Promise(res=>{
+    $('#sesAlt').onclick = e => { e.preventDefault(); $('#sesBtn').dataset.ventana = '1'; $('#sesBtn').click(); };
     $('#sesBtn').onclick = async ()=>{
       const b = $('#sesBtn'), err = $('#sesErr');
       err.textContent = ''; b.disabled = true; b.textContent = 'Abriendo Microsoft…';
       try{
-        await graphToken(getGraphCfg());
+        const ventana = $('#sesBtn').dataset.ventana === '1';
+        delete $('#sesBtn').dataset.ventana;
+        await graphToken(getGraphCfg(), ventana ? {ventana:true} : {});
         gate.classList.remove('on');
         mostrarCuenta();
         renderHome();
@@ -6574,7 +6641,7 @@ document.addEventListener('DOMContentLoaded', init);
    El navegador puede seguir usando una copia vieja del portal aunque ya
    se haya subido otra. Se compara la marca de esta copia con la del
    sitio publicado y, si difieren, se ofrece recargar.               */
-const VERSION_PORTAL = 'ee36388073';
+const VERSION_PORTAL = 'd9b0b867fc';
 async function revisarVersion(){
   if(location.protocol === 'file:') return;
   try{
