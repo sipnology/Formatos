@@ -4,14 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portal de Formatos · Sipnology</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.7.1/lib/msal-browser.min.js"></script>
    <script src="/portal/sso.js"></script>
-<meta name="sip-version" content="2026.12.30-V2.3"><script src="/portal/versiones.js?v=1.6" defer></script>
+<meta name="sip-version" content="2026.12.30-V2.4"><script src="/portal/versiones.js?v=1.7" defer></script>
 <style>
 /* Paleta institucional de Sipnology. Todo el portal se pinta con estas
    variables, así que el tema vive aquí y no repartido por el archivo. */
@@ -404,60 +401,6 @@ table.rt td.dsc{color:var(--ink-3);font-size:11.5px;line-height:1.4;max-width:27
   body{background:#fff!important}
   @page{size:letter portrait;margin:12mm 10mm}
 }
-/* ══════════════ HERRAMIENTA: FIRMA DE CORREO ══════════════ */
-.ws-firma{display:none;height:calc(100vh - 60px)}
-.ws-firma.on{display:grid;grid-template-columns:340px minmax(0,1fr)}
-@media(max-width:860px){.ws-firma.on{grid-template-columns:1fr}
-  .firma-view{display:none}}
-
-.firma-pane{border-right:1px solid var(--line);background:var(--card);
-  overflow-y:auto;padding:22px 20px 26px}
-.firma-pane .fld{margin-bottom:13px}
-
-/* Interruptor de contacto */
-.tog{display:flex;align-items:center;gap:10px;padding:9px 11px;
-  border:1px solid var(--line);border-radius:10px;margin-bottom:8px;
-  transition:border-color .15s, background .15s;background:var(--card)}
-.tog.on{border-color:var(--or);background:var(--or-soft)}
-.tog.off{opacity:.5}
-.sw{position:relative;display:inline-block;width:34px;height:19px;flex-shrink:0}
-.sw input{opacity:0;width:0;height:0;position:absolute}
-.sw .rail{position:absolute;inset:0;background:#D6D6DB;border-radius:19px;
-  cursor:pointer;transition:background .2s}
-.sw .rail::before{content:'';position:absolute;left:2px;top:2px;width:15px;height:15px;
-  background:#fff;border-radius:50%;transition:transform .2s;
-  box-shadow:0 1px 3px rgba(0,0,0,.22)}
-.sw input:checked + .rail{background:var(--or)}
-.sw input:checked + .rail::before{transform:translateX(15px)}
-.tog-f{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-.tog-f .ic{width:18px;height:18px;flex-shrink:0;display:flex;align-items:center;
-  justify-content:center;color:var(--or)}
-.tog-f .ic svg{width:14px;height:14px}
-.tog-f input[type=text]{border:none;padding:0;background:transparent;font-size:12.5px;
-  outline:none;width:100%;min-width:0;color:var(--ink)}
-.tog-f input[type=text]::placeholder{color:#6b7796}
-.tog-f input[type=text]:disabled{color:var(--ink-3)}
-
-/* Área de vista previa */
-.firma-view{background:#0b1120;display:flex;flex-direction:column;overflow:hidden}
-.firma-area{flex:1;overflow:auto;padding:26px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:14px}
-.firma-wrap{background-image:
-    linear-gradient(45deg,#2a3555 25%,transparent 25%),
-    linear-gradient(-45deg,#2a3555 25%,transparent 25%),
-    linear-gradient(45deg,transparent 75%,#2a3555 75%),
-    linear-gradient(-45deg,transparent 75%,#2a3555 75%);
-  background-size:16px 16px;
-  background-position:0 0,0 8px,8px -8px,-8px 0;
-  background-color:#1a2440;border-radius:14px;box-shadow:var(--sh-3);
-  overflow:hidden;max-width:100%}
-.firma-wrap canvas{display:block;max-width:100%;height:auto}
-.firma-note{font-size:11px;color:var(--ink-3);text-align:center;line-height:1.6;
-  max-width:520px}
-.firma-note b{color:var(--ink-2);font-weight:600}
-
-/* Tarjeta de herramienta en el inicio */
-.card.tool{--cc:#E5471C;--cc-bg:#FDECE7}
 
 /* ══════════════ NAVEGADOR DEL REPOSITORIO ══════════════ */
 .repo-nav{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:nowrap}
@@ -510,7 +453,7 @@ table.rt td.dsc{color:var(--ink-3);font-size:11.5px;line-height:1.4;max-width:27
 
 @media(max-width:820px){
   /* Alto real de la pantalla (las barras del navegador móvil no cuentan) */
-  .ws, .ws-firma{height:calc(100dvh - 60px)}
+  .ws{height:calc(100dvh - 60px)}
   .ws.on{grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr)}
 
   /* Secciones: tira horizontal fija arriba del formulario */
@@ -606,15 +549,15 @@ body{background:var(--bg);color:var(--ink)}:focus-visible{outline:2px solid var(
 .blk-add .btn:hover{background:var(--or-soft)}.sub-h,.nav-lbl,.pv-lbl,.sec-head{text-transform:none;letter-spacing:0;font-size:13px}table.rt th{text-transform:none;letter-spacing:0;font-size:12px}
 .ov{background:rgba(15,20,30,.5);backdrop-filter:none}#ovSesion{background:var(--bg)!important}.modal{border-radius:14px}.modal h3{font-size:18px}.toast{background:#1b2430}.toasts{bottom:84px;z-index:400}
 .repo-ic.carp{background:var(--g1);color:var(--c1)}.repo-chip.pend{background:var(--g1);color:var(--c1)}.repo-chip.ok{background:var(--g3);color:var(--c3)}.f-sec.adm .f-sec-t::after{background:var(--g3);color:var(--c3);letter-spacing:0}.f-sec.adm .f-sec-n{background:#13794a}
-.pv-pane,.firma-view{background:var(--raised)}.pv-bar{background:var(--card)}.pv-page{box-shadow:0 4px 18px rgba(20,30,50,.16)}
-.firma-wrap{background-color:var(--card);background-image:none;box-shadow:var(--sh-2)}.sw .rail{background:var(--ink-3)}
+.pv-pane{background:var(--raised)}.pv-bar{background:var(--card)}.pv-page{box-shadow:0 4px 18px rgba(20,30,50,.16)}
+
 /* marco: menú lateral + encabezado */
 #f2lado{position:fixed;inset:0 auto 0 0;width:var(--lado);z-index:61;background:var(--panel);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:3px;overflow-y:auto}
 .f2m{display:flex;align-items:center;gap:10px;padding:0 8px 16px}.f2m img{height:34px;width:auto}.f2m b{display:block;color:#E8632A;font-size:17px;font-weight:800;letter-spacing:.4px;line-height:1.15}.f2m small{color:var(--ink-3);font-size:11.5px;font-weight:600;letter-spacing:.5px}
 .f2n{display:flex;align-items:center;gap:11px;width:100%;min-height:42px;padding:9px 11px;border-radius:8px;text-align:left;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none}.f2n:hover{background:var(--hover)}.f2n.on{background:var(--or-soft);color:var(--or-d);font-weight:600}.f2n em,#f2abajo em{font-style:normal;font-weight:600;background:var(--btn);color:#fff;border-radius:20px}.f2n em{margin-left:auto;font-size:12px;padding:1px 8px}
-.topbar,.home,.ws,.ws-firma{margin-left:var(--lado)}.topbar{height:57px;background:var(--panel);backdrop-filter:none;padding:0 22px}.tb-logo,.tb-marca,.tb-div,#btnHome,#btnRepoAbrir,#btnCfg,.tb-actions [data-import]{display:none!important}
+.topbar,.home,.ws{margin-left:var(--lado)}.topbar{height:57px;background:var(--panel);backdrop-filter:none;padding:0 22px}.tb-logo,.tb-marca,.tb-div,#btnHome,#btnRepoAbrir,#btnCfg,.tb-actions [data-import]{display:none!important}
 #f2tema{width:40px;height:40px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--ink-2)}#f2tema:hover{background:var(--hover)}#tbCuenta{font-size:14px!important;color:var(--ink)!important;font-weight:600;margin:0 0 0 6px!important}.tb-title{font-size:15px}.tb-sub{font-size:12.5px}
-.ws,.ws-firma{height:calc(100dvh - 57px)}
+.ws{height:calc(100dvh - 57px)}
 /* inicio */
 .home{max-width:none;padding:0}#f2home{max-width:1180px;margin:0 auto;padding:26px 24px 60px}
 .f2h{display:flex;align-items:center;gap:12px;margin-bottom:18px}.f2h>div{margin-right:auto}.f2h h1{font-size:23px;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}.f2h p{color:var(--ink-3)}
@@ -639,10 +582,10 @@ body.f2seg .nav-pane{display:none!important}body.f2seg #formBody{display:none}bo
 #f2abajo{display:none}
 #f2atras{display:none;width:40px;height:40px;place-items:center;border-radius:9px;color:var(--ink-2);margin-left:-8px}
 @media(max-width:1180px){.ws.on{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:820px){:root{--lado:0px}#f2lado{display:none}.topbar{padding:0 14px}.tb-marca{display:flex!important}.tb-logo{display:flex!important}.tb-logo img{height:28px!important}.tb-m1,.tb-mdiv{display:none!important}.tb-m2{display:inline!important;font-size:16px}body:not([data-f2=home]) .tb-marca,body:not([data-f2=home]) .tb-logo{display:none!important}body:not([data-f2=home]) #f2atras{display:grid}.firma-wrap canvas{height:auto!important}
+@media(max-width:820px){:root{--lado:0px}#f2lado{display:none}.topbar{padding:0 14px}.tb-marca{display:flex!important}.tb-logo{display:flex!important}.tb-logo img{height:28px!important}.tb-m1,.tb-mdiv{display:none!important}.tb-m2{display:inline!important;font-size:16px}body:not([data-f2=home]) .tb-marca,body:not([data-f2=home]) .tb-logo{display:none!important}body:not([data-f2=home]) #f2atras{display:grid}
 #f2home{padding:18px 14px 96px}.f2h h1{font-size:21px}.f2t{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}.f2t button{padding:9px 11px;font-size:12.5px}.f2t b{font-size:17px}.f2r.h{display:none}.f2r{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px}.f2r .ab{padding:0;grid-column:1;grid-row:1}.f2r .de{grid-column:1;grid-row:2}.f2r .es{grid-column:2;grid-row:1;text-align:right}.f2r .cu{grid-column:2;grid-row:2;text-align:right;align-self:end}.f2r span.x{display:none}.f2r button.x{grid-column:2;grid-row:3;justify-self:end}.f2f{flex-wrap:wrap}.f2f input,.f2f select{font-size:16px}.f2g{grid-template-columns:1fr}
 #f2abajo{display:flex;position:fixed;inset:auto 0 0 0;z-index:62;background:var(--panel);border-top:1px solid var(--line);padding:5px 8px calc(8px + env(safe-area-inset-bottom))}body:not([data-f2=home]) #f2abajo{display:none}#f2abajo>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--ink-3);padding:6px 2px;min-height:48px;position:relative;text-decoration:none}#f2abajo .on{color:var(--or-d);font-weight:600}#f2abajo em{position:absolute;top:2px;left:calc(50% + 6px);font-size:10.5px;padding:0 5px}
-.nav-pane{padding:8px 14px}.form-pane{padding:12px 14px 170px}.f-sec{padding:16px 14px}.actbar{height:auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.ab-info{font-size:13px}.ws-firma.on{overflow:auto;display:block}.firma-view{display:flex!important}.firma-pane{border-right:0}.toasts{bottom:auto;top:66px}}
+.nav-pane{padding:8px 14px}.form-pane{padding:12px 14px 170px}.f-sec{padding:16px 14px}.actbar{height:auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.ab-info{font-size:13px}.toasts{bottom:auto;top:66px}}
 @media(min-width:821px){body:not([data-f2=home]) #f2atras{display:grid}}
 @media print{#f2lado,#f2abajo,#f2seg{display:none!important}.ws{margin:0!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -694,9 +637,6 @@ body.f2seg .nav-pane{display:none!important}body.f2seg #formBody{display:none}bo
 
   <div style="margin-top:40px" class="sec-head">Cartas Responsivas</div>
   <div class="grid" id="cartas"></div>
-
-  <div style="margin-top:40px" class="sec-head">Herramientas</div>
-  <div class="grid" id="tools"></div>
 
   <div class="drafts" id="draftsBox" style="display:none">
     <div class="sec-head">Continuar donde te quedaste</div>
@@ -762,72 +702,6 @@ body.f2seg .nav-pane{display:none!important}body.f2seg #formBody{display:none}bo
     </div>
     <div class="pv-scroll"><div class="pv-holder" id="pvHolder"></div></div>
   </aside>
-</div>
-
-<!-- ══════════════ HERRAMIENTA: FIRMA DE CORREO ══════════════ -->
-<div class="ws-firma" id="wsFirma">
-  <aside class="firma-pane">
-    <div class="nav-lbl">Datos de la firma</div>
-
-    <div class="fld">
-      <label for="fi-name">Nombre completo</label>
-      <input type="text" id="fi-name" placeholder="Nombre y apellidos">
-    </div>
-    <div class="fld">
-      <label for="fi-title">Cargo</label>
-      <input type="text" id="fi-title" placeholder="Puesto en la empresa">
-    </div>
-
-    <div class="nav-lbl" style="margin-top:20px">Contacto</div>
-
-    <div class="tog on" id="fi-row-phone">
-      <label class="sw"><input type="checkbox" id="fi-chk-phone" checked><span class="rail"></span></label>
-      <div class="tog-f">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.29 6.29l1.67-1.67a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-        <input type="text" id="fi-phone" placeholder="Teléfono">
-      </div>
-    </div>
-
-    <div class="tog on" id="fi-row-email">
-      <label class="sw"><input type="checkbox" id="fi-chk-email" checked><span class="rail"></span></label>
-      <div class="tog-f">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        <input type="text" id="fi-email" placeholder="Correo electrónico">
-      </div>
-    </div>
-
-    <div class="tog on" id="fi-row-web">
-      <label class="sw"><input type="checkbox" id="fi-chk-web" checked><span class="rail"></span></label>
-      <div class="tog-f">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-        <input type="text" id="fi-web" placeholder="Sitio web">
-      </div>
-    </div>
-
-    <button class="btn btn-p" id="fi-export" style="width:100%;margin-top:20px;height:42px">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Descargar PNG</button>
-
-    <div class="hint" style="margin-top:11px;line-height:1.55">
-      El archivo se inserta en Outlook con el tamaño correcto sin necesidad de reescalarlo.
-    </div>
-  </aside>
-
-  <main class="firma-view">
-    <div class="pv-bar">
-      <span class="pv-dot"></span>
-      <span class="pv-lbl">Vista previa · fondo transparente</span>
-    </div>
-    <div class="firma-area">
-      <div class="firma-wrap"><canvas id="fi-canvas"></canvas></div>
-      <div class="firma-note" id="fi-nota"></div>
-    </div>
-  </main>
 </div>
 
 <!-- ══════════════ ACTION BAR ══════════════ -->
@@ -4219,314 +4093,6 @@ function importarJSON(file){
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   HERRAMIENTA · FIRMA DE CORREO ELECTRÓNICO
-   Genera un PNG con fondo transparente, calibrado para que Outlook lo
-   inserte al tamaño correcto sin reescalarlo.
-   ═══════════════════════════════════════════════════════════════════ */
-
-const FIRMA = {
-  id:'firma',
-  nombre:'Firma de Correo Electrónico',
-  corto:'Firma de Correo',
-  desc:'Genera tu firma institucional en PNG, lista para pegar en Outlook con el tamaño exacto.',
-  color:'#E5471C', colorBg:'#FDECE7',
-  icono:'<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z"/>',
-  etiqueta:'PNG · 14.0 × 6.5 cm',
-};
-
-/* ── Calibración de la exportación ──────────────────────────────────
-   El diseño mide 660×307 unidades. Se dibuja a ESCALA_EXPORT para
-   obtener los píxeles reales y el chunk pHYs le dice a Outlook a qué
-   tamaño insertarlo.
-
-     ancho en cm = (660 × ESCALA_EXPORT) ÷ DPI × 2.54
-
-   Antes: escala 2 y 288 DPI → 1320 px → 11.64 cm
-   Ahora: escala 3 y 359 DPI → 1980 px → 14.01 × 6.52 cm
-
-   El objetivo son los 14.01 × 6.51 cm medidos en el propio Outlook.
-   El diseño tiene proporción 2.1498 y la medida pedida 2.1521 — 0.1%
-   de diferencia, así que se ajusta el ancho al milímetro y el alto cae
-   en 6.52 en vez de 6.51. Deformar el diseño para ganar esa décima de
-   milímetro no vale la pena.
-
-   Las dos magnitudes crecen juntas a propósito: quedan 3.7 píxeles
-   reales por cada píxel de pantalla, más que los 3.0 de antes, así que
-   la firma se ve igual de nítida o mejor, solo más grande. */
-const ESCALA_EXPORT = 3;
-const PHYS_PPM = 14133;          // 14133 px/m ≈ 359 DPI → 14.01 cm de ancho
-
-/* Marca de Sipnology usada dentro de la firma (mapa de bits del original) */
-const FIRMA_LOGO = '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';
-
-const FI = { W:660, H:307, R:17, ESCALA:3, ctx:null, canvas:null, logo:null, lista:false };
-
-function fiEstado(){
-  const v = id => (document.getElementById(id)||{}).value || '';
-  const m = id => !!(document.getElementById(id)||{}).checked;
-  return {
-    nombre: v('fi-name'), cargo: v('fi-title'),
-    tel: v('fi-phone'), correo: v('fi-email'), web: v('fi-web'),
-    verTel: m('fi-chk-phone'), verCorreo: m('fi-chk-email'), verWeb: m('fi-chk-web'),
-  };
-}
-
-function fiContactos(s){
-  const r = [];
-  if(s.verTel    && s.tel.trim())    r.push({t:'tel',    v:s.tel.trim()});
-  if(s.verCorreo && s.correo.trim()) r.push({t:'correo', v:s.correo.trim()});
-  if(s.verWeb    && s.web.trim())    r.push({t:'web',    v:s.web.trim()});
-  return r;
-}
-
-/* ── Iconos dibujados como trazos, no como texto ── */
-function fiIcono(ctx, tipo, cx, cy, r){
-  const sc = (r*2)/24;
-  ctx.save();
-  ctx.translate(cx-r, cy-r); ctx.scale(sc, sc);
-  ctx.strokeStyle = 'white'; ctx.fillStyle = 'white';
-  ctx.lineWidth = 2/sc; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if(tipo==='tel'){
-    ctx.stroke(new Path2D('M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.29 6.29l1.67-1.67a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z'));
-  } else if(tipo==='correo'){
-    ctx.fill(new Path2D('M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'));
-  } else {
-    ctx.beginPath(); ctx.arc(12,12,10,0,Math.PI*2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(2,12); ctx.lineTo(22,12); ctx.stroke();
-    ctx.stroke(new Path2D('M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'));
-  }
-  ctx.restore();
-}
-
-function fiDibujar(){
-  const {W,H,R,ctx} = FI;
-  if(!ctx) return;
-  const s = fiEstado();
-  ctx.clearRect(0,0,W,H);
-
-  ctx.save();
-  const p = new Path2D();
-  p.moveTo(R,0); p.lineTo(W-R,0); p.quadraticCurveTo(W,0,W,R);
-  p.lineTo(W,H-R); p.quadraticCurveTo(W,H,W-R,H);
-  p.lineTo(R,H);   p.quadraticCurveTo(0,H,0,H-R);
-  p.lineTo(0,R);   p.quadraticCurveTo(0,0,R,0); p.closePath();
-  ctx.clip(p);
-
-  const g = ctx.createLinearGradient(0,0,W,0);
-  g.addColorStop(0,'#E5471C'); g.addColorStop(1,'#8C1000');
-  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
-
-  if(FI.logo && FI.logo.complete) ctx.drawImage(FI.logo, 32, 21, 47, 69);
-
-  ctx.fillStyle = 'white';
-  ctx.font = 'bold 16px Montserrat, Arial, sans-serif';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Sipnology', 88, 56);
-
-  ctx.save();
-  ctx.strokeStyle = 'rgba(255,255,255,0.38)'; ctx.lineWidth = 0.75;
-  ctx.beginPath(); ctx.moveTo(32,101); ctx.lineTo(628,101); ctx.stroke();
-  ctx.restore();
-
-  ctx.fillStyle = 'white';
-  ctx.font = 'bold 26px Montserrat, Arial, sans-serif';
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillText(s.nombre || 'Nombre', 32, 138);
-
-  ctx.font = '400 14px Montserrat, Arial, sans-serif';
-  ctx.fillText(s.cargo || 'Cargo', 32, 160);
-
-  const CX = 51, CR = 15, ALTO = 37, Y0 = 172;
-  fiContactos(s).forEach((c,i)=>{
-    const cy = Y0 + i*ALTO + ALTO/2;
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,0.27)';
-    ctx.beginPath(); ctx.arc(CX, cy, CR, 0, Math.PI*2); ctx.fill();
-    ctx.restore();
-    fiIcono(ctx, c.t, CX, cy, CR*0.58);
-    ctx.fillStyle = 'white';
-    ctx.font = '400 12px Montserrat, Arial, sans-serif';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(c.v, 75, cy);
-  });
-
-  ctx.restore();
-}
-
-/* ── CRC-32 y chunk pHYs: fijan la resolución física del PNG ──
-   Sin esto Outlook inserta la imagen al tamaño que se le antoja. */
-const FI_CRC = (()=>{ const t = new Uint32Array(256);
-  for(let n=0;n<256;n++){ let c=n;
-    for(let k=0;k<8;k++) c = c&1 ? (0xEDB88320 ^ (c>>>1)) : (c>>>1);
-    t[n]=c; } return t; })();
-
-function fiCrc32(b,s,e){
-  let c = 0xFFFFFFFF;
-  for(let i=s;i<e;i++) c = (FI_CRC[(c ^ b[i]) & 0xFF] ^ (c>>>8)) >>> 0;
-  return (c ^ 0xFFFFFFFF) >>> 0;
-}
-
-function fiInyectarPHYs(src, ppm){
-  const phys = new Uint8Array(21);
-  const dv = new DataView(phys.buffer);
-  dv.setUint32(0, 9);
-  phys[4]=0x70; phys[5]=0x48; phys[6]=0x59; phys[7]=0x73;   // 'pHYs'
-  dv.setUint32(8, ppm); dv.setUint32(12, ppm); phys[16] = 1;
-  dv.setUint32(17, fiCrc32(phys, 4, 17));
-  const partes = [src.subarray(0,8)];
-  let pos = 8, puesto = false;
-  while(pos < src.length){
-    const largo = (src[pos]<<24 | src[pos+1]<<16 | src[pos+2]<<8 | src[pos+3]) >>> 0;
-    const tipo = String.fromCharCode(src[pos+4],src[pos+5],src[pos+6],src[pos+7]);
-    const fin = pos + 12 + largo;
-    if(tipo !== 'pHYs') partes.push(src.subarray(pos, fin));
-    pos = fin;
-    if(tipo === 'IHDR' && !puesto){ partes.push(phys); puesto = true; }
-  }
-  const out = new Uint8Array(partes.reduce((a,p)=>a+p.length, 0));
-  let off = 0; partes.forEach(p=>{ out.set(p, off); off += p.length; });
-  return out;
-}
-
-/* La leyenda se arma con las mismas constantes que la exportación:
-   escrita a mano se quedaba diciendo el tamaño anterior. */
-function fiNota(){
-  const el = document.getElementById('fi-nota');
-  if(!el) return;
-  const px = FI.W*ESCALA_EXPORT, alto = FI.H*ESCALA_EXPORT;
-  const cm  = n => (n/PHYS_PPM*100).toFixed(2).replace('.',',');
-  el.innerHTML = `PNG a <b>${px} × ${alto} px</b> · ${Math.round(PHYS_PPM*0.0254)} DPI · `+
-    `se inserta a <b>${cm(px)} × ${cm(alto)} cm</b> en Outlook y se ve nítida en `+
-    `pantallas Retina.`;
-}
-
-function fiNombreArchivo(){
-  const n = (fiEstado().nombre || 'firma').trim()
-    .normalize('NFD').replace(/[̀-ͯ]/g,'')
-    .replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'').toLowerCase();
-  return `firma_sipnology_${n || 'sin_nombre'}.png`;
-}
-
-function fiExportar(){
-  const {W,H,ESCALA,canvas,ctx} = FI;
-  if(!canvas) return;
-  try{
-    /* Se renderiza a 3× (1980×921). Dos cosas distintas gobiernan el
-       resultado y conviene no confundirlas:
-         · el tamaño del lienzo decide cuántos píxeles reales hay;
-         · el chunk pHYs decide de qué tamaño se inserta en Outlook.
-       Bajar la densidad agrandaría la firma pero repartiría los mismos
-       píxeles en más superficie, y se vería borrosa. Aquí crecen las dos
-       a la par: la calibración está en ESCALA_EXPORT y PHYS_PPM, arriba. */
-    canvas.width = W*ESCALA_EXPORT; canvas.height = H*ESCALA_EXPORT;
-    ctx.setTransform(1,0,0,1,0,0); ctx.scale(ESCALA_EXPORT,ESCALA_EXPORT);
-    fiDibujar();
-    const crudo = canvas.toDataURL('image/png');
-
-    // Se restaura la vista previa
-    canvas.width = W*ESCALA; canvas.height = H*ESCALA;
-    ctx.setTransform(1,0,0,1,0,0); ctx.scale(ESCALA,ESCALA);
-    fiDibujar();
-
-    const bin = atob(crudo.split(',')[1]);
-    const src = new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++) src[i] = bin.charCodeAt(i);
-    const out = fiInyectarPHYs(src, PHYS_PPM);
-
-    const blob = new Blob([out], {type:'image/png'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.download = fiNombreArchivo(); a.href = url; a.click();
-    setTimeout(()=>URL.revokeObjectURL(url), 15000);
-    guardarFirma();
-    toast('Firma descargada · '+fiNombreArchivo(),'ok',4200);
-  }catch(e){
-    console.error(e);
-    toast('No se pudo generar la firma. Revisa los datos e inténtalo de nuevo.','err',5000);
-  }
-}
-
-/* ── Los datos se recuerdan entre sesiones ── */
-function guardarFirma(){
-  const st = store(); st.firma = fiEstado(); saveStore(st);
-}
-function cargarFirma(){
-  const d = (store().firma) || {};
-  const set = (id,v)=>{ const el = document.getElementById(id); if(el && v!=null) el.value = v; };
-  set('fi-name',  d.nombre);
-  set('fi-title', d.cargo);
-  set('fi-phone', d.tel);
-  set('fi-email', d.correo);
-  set('fi-web',   d.web !== undefined ? d.web : 'www.sipnology.com.mx');
-  [['fi-chk-phone', d.verTel], ['fi-chk-email', d.verCorreo], ['fi-chk-web', d.verWeb]]
-    .forEach(([id,v])=>{ const el = document.getElementById(id); if(el && v!=null) el.checked = v; });
-}
-
-/* ── Navegación ── */
-function abrirFirma(){
-  $('#home').style.display = 'none';
-  $('#ws').classList.remove('on');
-  $('#actbar').classList.remove('on');
-  $('#wsFirma').classList.add('on');
-  $('#tbCtx').style.display = '';
-  $('#tbTitle').textContent = FIRMA.nombre;
-  $('#tbSub').textContent = 'Herramienta · exporta PNG con transparencia';
-  fiIniciar();
-}
-
-function fiIniciar(){
-  if(FI.lista){ fiDibujar(); return; }
-  const canvas = document.getElementById('fi-canvas');
-  if(!canvas) return;
-  FI.canvas = canvas;
-  FI.ctx = canvas.getContext('2d');
-  canvas.width = FI.W*FI.ESCALA; canvas.height = FI.H*FI.ESCALA;
-  canvas.style.width = FI.W+'px'; canvas.style.height = FI.H+'px';
-  FI.ctx.scale(FI.ESCALA, FI.ESCALA);
-
-  FI.logo = new Image();
-  FI.logo.onload = fiDibujar;
-  FI.logo.src = 'data:image/png;base64,' + FIRMA_LOGO;
-
-  cargarFirma();
-
-  ['fi-name','fi-title','fi-phone','fi-email','fi-web'].forEach(id=>{
-    const el = document.getElementById(id);
-    if(el) el.addEventListener('input', ()=>{ fiDibujar(); fiGuardarDiferido(); });
-  });
-
-  [['fi-chk-phone','fi-row-phone','fi-phone'],
-   ['fi-chk-email','fi-row-email','fi-email'],
-   ['fi-chk-web',  'fi-row-web',  'fi-web']].forEach(([chk,fila,inp])=>{
-    const c = document.getElementById(chk);
-    if(!c) return;
-    const aplicar = ()=>{
-      const f = document.getElementById(fila), i = document.getElementById(inp);
-      f.classList.toggle('on', c.checked);
-      f.classList.toggle('off', !c.checked);
-      i.disabled = !c.checked;
-      fiDibujar(); fiGuardarDiferido();
-    };
-    c.addEventListener('change', aplicar);
-    aplicar();
-  });
-
-  document.getElementById('fi-export').addEventListener('click', fiExportar);
-
-  FI.lista = true;
-  fiNota();
-  // Las tipografías web cambian el ancho del texto: se redibuja al cargarlas
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fiDibujar);
-  fiDibujar();
-}
-
-let _fgTimer = null;
-function fiGuardarDiferido(){
-  clearTimeout(_fgTimer);
-  _fgTimer = setTimeout(guardarFirma, 700);
-}
-
-/* ═══════════════════════════════════════════════════════════════════
    REPOSITORIO M365 · SharePoint vía Microsoft Graph / Entra ID
    El usuario entra con su cuenta de Microsoft 365 y el acceso queda
    limitado a la organización.
@@ -5949,7 +5515,6 @@ function irInicio(){
   S.fmt=null; S.datos={}; S.folio=''; S.seccion=0;
   $('#home').style.display='';
   $('#ws').classList.remove('on');
-  $('#wsFirma').classList.remove('on');
   $('#actbar').classList.remove('on');
   $('#tbCtx').style.display='none';
   renderHome();
@@ -6011,7 +5576,6 @@ function abrirFormato(id, datos){
 
   S.folio = calcFolio();
   $('#home').style.display='none';
-  $('#wsFirma').classList.remove('on');
   $('#ws').classList.add('on');
   $('#actbar').classList.add('on');
   $('#tbCtx').style.display='';
@@ -6391,11 +5955,10 @@ document.addEventListener('click', e=>{
   // Nav de secciones
   const nv = e.target.closest('.nav-i');
   if(nv){ irSeccion(+nv.dataset.sec); return; }
-  // Tarjeta de formato o de herramienta
+  // Tarjeta de formato
   const card = e.target.closest('.card');
   if(card){
-    if(card.dataset.tool === 'firma') abrirFirma();
-    else if(FORMATOS[card.dataset.fmt] && FORMATOS[card.dataset.fmt].acceso)
+    if(FORMATOS[card.dataset.fmt] && FORMATOS[card.dataset.fmt].acceso)
       abrirRestringido(card.dataset.fmt);
     else abrirFormato(card.dataset.fmt);
     return;
@@ -6473,23 +6036,6 @@ function renderHome(){
   $('#cards').innerHTML  = formatosInicio().map(tarjeta).join('');
   $('#cartas').innerHTML = formatosInicio(ORDEN_CARTAS).map(tarjeta).join('');
 
-  // Herramientas (no generan PDF: tienen su propio espacio de trabajo)
-  $('#tools').innerHTML = `
-    <button class="card tool" data-tool="${FIRMA.id}"
-      style="--cc:${FIRMA.color};--cc-bg:${FIRMA.colorBg}">
-      <div class="card-top">
-        <div class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${FIRMA.icono}</svg></div>
-        <div class="card-h"><h3>${esc(FIRMA.nombre)}</h3>
-          <span class="card-tag">${esc(FIRMA.etiqueta)}</span></div>
-      </div>
-      <p>${esc(FIRMA.desc)}</p>
-      <div class="card-foot"><span>Fondo transparente · listo para Outlook</span>
-        <span class="card-go">Abrir
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-          stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span></div>
-    </button>`;
 
   const bs = borradores();
   $('#draftsBox').style.display = bs.length ? '' : 'none';
@@ -6698,7 +6244,7 @@ document.addEventListener('DOMContentLoaded', init);
    El navegador puede seguir usando una copia vieja del portal aunque ya
    se haya subido otra. Se compara la marca de esta copia con la del
    sitio publicado y, si difieren, se ofrece recargar.               */
-const VERSION_PORTAL = '2e02183954';
+const VERSION_PORTAL = 'a22f1a2258';
 async function revisarVersion(){
   if(location.protocol === 'file:') return;
   try{
@@ -6727,7 +6273,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) revisar
    El motor anterior queda intacto: formatos, folios, PDF, correos, ligas, etapas y carpetas.
    Aquí solo se agregan la lista de solicitudes, el seguimiento, los datos de la última solicitud y el recordatorio al jefe. */
 const F2={v:'mias',f:'',q:'',fmt:'',max:60,filas:[],cargando:false,lista:false,error:'',aviso:'',perfil:null,plegado:false,abierto:false,ref:null};
-const F2_TARDE=7,F2_P={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',inbox:'<path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5"/>',todas:'<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',box:'<path d="M3 7h7l2 2h9v10H3z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',grid:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',go:'<path d="M9 6l6 6-6 6"/>',bk:'<path d="M15 6l-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12l5 5 9-11"/>',plus:'<path d="M12 5v14M5 12h14"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};
+const F2_TARDE=7,F2_P={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',inbox:'<path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5"/>',todas:'<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>',box:'<path d="M3 7h7l2 2h9v10H3z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',grid:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',go:'<path d="M9 6l6 6-6 6"/>',bk:'<path d="M15 6l-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12l5 5 9-11"/>',plus:'<path d="M12 5v14M5 12h14"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};
 const f2i=k=>`<svg class="f2i" viewBox="0 0 24 24" aria-hidden="true">${F2_P[k]}</svg>`;
 const F2_N={vacaciones:['Vacaciones','Días por antigüedad, período y saldo.'],viaticos:['Viáticos y viaje','Anticipo o reembolso, vuelos, autobús y hospedaje.'],capacitacion:['Capacitación o examen','Cursos, certificaciones y material.'],licencia:['Licencia o aplicativo','Software y suscripciones, con validación de TI.'],responsiva:['Responsiva de equipo','Cómputo, telefonía y accesorios.'],seguridad:['Responsiva de seguridad','Casco, chaleco, botas y protección.']};
 const f2n=id=>(F2_N[id]||[(FORMATOS[id]||{}).corto||id])[0];
@@ -6752,8 +6298,8 @@ f2Tema(f2ls('sip_formatos_tema')||f2ls('sip_portal_tema')||(matchMedia('(prefers
   $('#ovSesion .modal').firstElementChild.innerHTML=`<img src="${src}" alt="" style="height:40px;vertical-align:middle"> SIPNOLOGY`;})();
 function f2Nav(){const adm=f2adm(),jefe=F2.filas.some(r=>r.jefe===f2yo()),pj=f2Datos('band').length,pa=adm?F2.filas.filter(r=>r.e==='Autorizada').length:0,on=v=>document.body.dataset.f2==='home'&&F2.v===v?'on':'';
   const L=[['mias','home','Mis solicitudes','Solicitudes',0]];if(jefe)L.push(['band','inbox','Por autorizar','Autorizar',pj]);if(adm)L.push(['todas','todas','Todas','Todas',pa]);
-  $('#f2nav').innerHTML=L.map(x=>`<button class="f2n ${on(x[0])}" data-f2v="${x[0]}">${f2i(x[1])}${x[2]}${x[4]?`<em>${x[4]}</em>`:''}</button>`).join('')+`<button class="f2n ${document.body.dataset.f2==='firma'?'on':''}" data-f2a="firma">${f2i('pen')}Firma de correo</button><span style="flex:1"></span>${adm?`<button class="f2n" data-f2a="repo">${f2i('box')}Repositorio</button><button class="f2n" data-f2a="cfg">${f2i('gear')}Configuración</button>`:''}<a class="f2n" href="/portal/">${f2i('grid')}Ir al portal</a>`;
-  $('#f2abajo').innerHTML=L.map(x=>`<button class="${on(x[0])}" data-f2v="${x[0]}">${f2i(x[1])}${x[3]}${x[4]?`<em>${x[4]}</em>`:''}</button>`).join('')+`<button data-f2a="firma">${f2i('pen')}Firma</button><a href="/portal/">${f2i('grid')}Portal</a>`;}
+  $('#f2nav').innerHTML=L.map(x=>`<button class="f2n ${on(x[0])}" data-f2v="${x[0]}">${f2i(x[1])}${x[2]}${x[4]?`<em>${x[4]}</em>`:''}</button>`).join('')+`<span style="flex:1"></span>${adm?`<button class="f2n" data-f2a="repo">${f2i('box')}Repositorio</button><button class="f2n" data-f2a="cfg">${f2i('gear')}Configuración</button>`:''}<a class="f2n" href="/portal/">${f2i('grid')}Ir al portal</a>`;
+  $('#f2abajo').innerHTML=L.map(x=>`<button class="${on(x[0])}" data-f2v="${x[0]}">${f2i(x[1])}${x[3]}${x[4]?`<em>${x[4]}</em>`:''}</button>`).join('')+`<a href="/portal/">${f2i('grid')}Portal</a>`;}
 /* ---------- lectura de solicitudes ---------- */
 /* Lo esencial de cada expediente. No se guarda aquí ningún dato bancario. */
 function f2Resumen(j,x,carpeta){const m=metaLegado((j._meta||{}).formato,Object.assign({},j._meta)),d=j.datos||{},id=m.formato;if(!FORMATOS[id])return null;
@@ -6813,7 +6359,6 @@ const f2abrirFormato=abrirFormato;abrirFormato=function(id,datos){const f=FORMAT
 /* El consecutivo se llevaba solo en cada navegador: en un equipo nuevo proponía otra vez el 001. Se compara con lo ya enviado. */
 function f2Folio(){if(!S.fmt||!S.folio||etapa()!=='Borrador')return;const p=S.folio.replace(/\d+$/,''),m=Math.max(0,...F2.filas.filter(r=>r.fmt===S.fmt.id&&r.folio.startsWith(p)).map(r=>parseInt(r.folio.slice(p.length),10)||0));if((parseInt(S.datos.folioNum,10)||0)<=m&&m){S.datos.folioNum=String(m+1).padStart(3,'0');S.folio=calcFolio();sincronizarCabecera();}}
 const f2irInicio=irInicio;irInicio=function(){F2.ref=null;document.body.classList.remove('f2seg');document.body.dataset.f2='home';f2irInicio();scrollTo(0,0);};
-const f2abrirFirma=abrirFirma;abrirFirma=function(){document.body.classList.remove('f2seg');document.body.dataset.f2='firma';f2abrirFirma();f2Nav();};
 renderHome=function(){document.body.dataset.f2=S.fmt?'ws':'home';f2Pinta();};
 const f2sinc=sincronizarCabecera;sincronizarCabecera=function(){f2sinc();$('#tbTitle').textContent=f2n(S.fmt.id);$('#tbSub').textContent=S.folio;};
 /* ---------- seguimiento y datos plegados ---------- */
@@ -6851,7 +6396,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-f2v],[data
   if(d.f2d){if(confirm('¿Eliminar este borrador? No se puede recuperar.'))borrarBorrador(d.f2d);return;}
   if(d.f2b){const x=(store().borradores||{})[d.f2b];if(!x)return f2Pinta();abrirFormato(x.formato,x.datos);if(x.folio!==S.folio){moverBorrador(x.folio);guardarBorrador();}sincronizarCabecera();renderPreview();return;}
   if(d.f2o){$('#ovF2').classList.remove('on');return FORMATOS[d.f2o].acceso?abrirRestringido(d.f2o):abrirFormato(d.f2o);}
-  ({nueva:f2Nueva,cierra:()=>$('#ovF2').classList.remove('on'),archivo:()=>{$('#ovF2').classList.remove('on');$('#fileJSON').click();},firma:abrirFirma,repo:repoAbrir,cfg:repoConfig,recarga:f2Cargar,mas:()=>{F2.max+=60;f2Pinta();},limpia:()=>{F2.f='';F2.q='';F2.fmt='';f2Pinta();},datos:()=>{F2.abierto=!F2.abierto;renderForm();},cambia:()=>{F2.plegado=false;renderForm();const f=$('#f_nombres');if(f)f.focus();}}[d.f2a]||(()=>{}))();});
+  ({nueva:f2Nueva,cierra:()=>$('#ovF2').classList.remove('on'),archivo:()=>{$('#ovF2').classList.remove('on');$('#fileJSON').click();},repo:repoAbrir,cfg:repoConfig,recarga:f2Cargar,mas:()=>{F2.max+=60;f2Pinta();},limpia:()=>{F2.f='';F2.q='';F2.fmt='';f2Pinta();},datos:()=>{F2.abierto=!F2.abierto;renderForm();},cambia:()=>{F2.plegado=false;renderForm();const f=$('#f_nombres');if(f)f.focus();}}[d.f2a]||(()=>{}))();});
 document.addEventListener('input',e=>{if(e.target.id==='f2q'){F2.q=e.target.value;F2.max=60;f2Pinta();}});document.addEventListener('change',e=>{if(e.target.id==='f2fmt'){F2.fmt=e.target.value;f2Pinta();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&F2.lista&&document.body.dataset.f2==='home'&&!F2.cargando&&Date.now()-(F2.visto||0)>6e4){F2.visto=Date.now();f2Cargar();}});
 
