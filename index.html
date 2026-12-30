@@ -11,6 +11,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.7.1/lib/msal-browser.min.js"></script>
    <script src="/portal/sso.js"></script>
+<meta name="sip-version" content="2026.12.30-V2.1"><script src="/portal/versiones.js" defer></script>
 <style>
 /* Paleta institucional de Sipnology. Todo el portal se pinta con estas
    variables, así que el tema vive aquí y no repartido por el archivo. */
@@ -645,6 +646,7 @@ body.f2seg .nav-pane{display:none!important}body.f2seg #formBody{display:none}bo
 @media(min-width:821px){body:not([data-f2=home]) #f2atras{display:grid}}
 @media print{#f2lado,#f2abajo,#f2seg{display:none!important}.ws{margin:0!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#tbCuenta{padding:6px 4px}#f2rol{font-size:11px;font-weight:700;letter-spacing:.3px;border-radius:6px;padding:3px 8px;margin-left:4px;background:var(--raised);color:var(--ink-2);white-space:nowrap}#f2rol.ad{background:#7c3aed;color:#fff}
 </style>
 </head>
 <body>
@@ -6697,7 +6699,7 @@ document.addEventListener('DOMContentLoaded', init);
    El navegador puede seguir usando una copia vieja del portal aunque ya
    se haya subido otra. Se compara la marca de esta copia con la del
    sitio publicado y, si difieren, se ofrece recargar.               */
-const VERSION_PORTAL = '0d8620fbb2';
+const VERSION_PORTAL = 'fde7cc3f66';
 async function revisarVersion(){
   if(location.protocol === 'file:') return;
   try{
@@ -6853,6 +6855,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-f2v],[data
   ({nueva:f2Nueva,cierra:()=>$('#ovF2').classList.remove('on'),archivo:()=>{$('#ovF2').classList.remove('on');$('#fileJSON').click();},firma:abrirFirma,repo:repoAbrir,cfg:repoConfig,recarga:f2Cargar,mas:()=>{F2.max+=60;f2Pinta();},limpia:()=>{F2.f='';F2.q='';F2.fmt='';f2Pinta();},datos:()=>{F2.abierto=!F2.abierto;renderForm();},cambia:()=>{F2.plegado=false;renderForm();const f=$('#f_nombres');if(f)f.focus();}}[d.f2a]||(()=>{}))();});
 document.addEventListener('input',e=>{if(e.target.id==='f2q'){F2.q=e.target.value;F2.max=60;f2Pinta();}});document.addEventListener('change',e=>{if(e.target.id==='f2fmt'){F2.fmt=e.target.value;f2Pinta();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&F2.lista&&document.body.dataset.f2==='home'&&!F2.cargando&&Date.now()-(F2.visto||0)>6e4){F2.visto=Date.now();f2Cargar();}});
+
+/* el aviso de versión nueva ahora es el mismo de las demás plataformas (portal/versiones.js) */
+revisarVersion=async function(){};
+/* tipo de usuario junto al nombre y control de versiones (solo su dueño) */
+const f2Cuenta0=mostrarCuenta;mostrarCuenta=function(){f2Cuenta0();const c=cuentaActiva(),el=$('#tbCuenta');if(!el||!c)return;const m=String(c.username||'').trim().toLowerCase(),ad=getAdmins().some(a=>String(a).trim().toLowerCase()===m);let r=$('#f2rol');if(!r){r=document.createElement('span');r.id='f2rol';el.after(r);}r.textContent=ad?'ADMIN':'EMPLEADO';r.className=ad?'ad':'';r.title=ad?'Administrador':'Empleado';const d={app:'formatos',cuenta:m,nombre:c.name||m,rol:ad?'Administrador':'Empleado'};(window.SIPV=window.SIPV||[]).push({...d,el});(window.SIPV=window.SIPV||[]).push({...d,el:r});};
 </script>
 </body>
 </html>
