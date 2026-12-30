@@ -6251,7 +6251,7 @@ document.addEventListener('DOMContentLoaded', init);
    El navegador puede seguir usando una copia vieja del portal aunque ya
    se haya subido otra. Se compara la marca de esta copia con la del
    sitio publicado y, si difieren, se ofrece recargar.               */
-const VERSION_PORTAL = 'a5b6b5e3c3';
+const VERSION_PORTAL = '8fe477d605';
 async function revisarVersion(){
   if(location.protocol === 'file:') return;
   try{
@@ -6442,7 +6442,7 @@ async function f3Guardar(ruta,obj,etag){const H={Authorization:'Bearer '+await g
 const f3etapa=guardarEnEtapa;guardarEnEtapa=async function(){if(location.protocol!=='file:'&&Date.now()-F3.t>12e4)await f3Cargar();return f3etapa.apply(this,arguments);};
 const f3sesion=exigirSesion;exigirSesion=async function(){const r=await f3sesion();if(location.protocol!=='file:'){await f3Cargar();mostrarCuenta();if(S.fmt){renderForm();sincronizarCabecera();}else f2Pinta();}return r;};
 async function f3Gente(){if(F3.gl)return;F3.gl=true;F2.filas.forEach(r=>{if(r.por&&F3_CORREO.test(r.por))F3.gente[r.por]=F3.gente[r.por]||r.nom;});
-  try{const cfg=getGraphCfg(),H={Authorization:'Bearer '+await graphToken(cfg,{soloSilencioso:true})},s=await f2Json(`https://graph.microsoft.com/v1.0/sites/${cfg.host}:${cfg.sitePath}`,H);let u=`https://graph.microsoft.com/v1.0/sites/${s.id}/lists/User%20Information%20List/items?$expand=fields($select=Title,EMail)&$top=500`;const j=await f2Json(u,H);(j.value||[]).forEach(x=>{const c=f2low((x.fields||{}).EMail);if(F3_CORREO.test(c)&&x.fields.Title)F3.gente[c]=x.fields.Title;});if(F2.v==='adm')f2Pinta();}catch(e){console.warn('personas',e);}}
+  try{const cfg=getGraphCfg(),H={Authorization:'Bearer '+await graphToken(cfg,{soloSilencioso:true})},s=await f2Json(`https://graph.microsoft.com/v1.0/sites/${cfg.host}:${cfg.sitePath}`,H);let u=`https://graph.microsoft.com/v1.0/sites/${s.id}/lists/77f8a766-663e-4df2-a459-be4efacb79a7/items?$expand=fields($select=Title,EMail)&$top=500`;const j=await f2Json(u,H);(j.value||[]).forEach(x=>{const c=f2low((x.fields||{}).EMail);if(F3_CORREO.test(c)&&x.fields.Title)F3.gente[c]=x.fields.Title;});if(F2.v==='adm')f2Pinta();}catch(e){console.warn('personas',e);}}
 /* ---------- menú ---------- */
 const f3nav=f2Nav;f2Nav=function(){f3nav();const n=$('#f2nav'),c=n.querySelector('[data-f2a=cfg]'),ve=f3SoyP()||f3SoyT();if(c&&!f3SoyP())c.remove();
   if(ve){const b=document.createElement('button');b.className='f2n '+(document.body.dataset.f2==='home'&&F2.v==='adm'?'on':'');b.dataset.f2v='adm';b.innerHTML=F3_I+'Administración';const r=n.querySelector('[data-f2a=repo]');r?r.after(b):n.append(b);const m=document.createElement('button');m.className=document.body.dataset.f2==='home'&&F2.v==='adm'?'on':'';m.dataset.f2v='adm';m.innerHTML=F3_I+'Admin.';$('#f2abajo').lastElementChild.before(m);}};
