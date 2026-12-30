@@ -11,7 +11,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.7.1/lib/msal-browser.min.js"></script>
    <script src="/portal/sso.js"></script>
-<meta name="sip-version" content="2026.12.30-V2.1"><script src="/portal/versiones.js" defer></script>
+<meta name="sip-version" content="2026.12.30-V2.2"><script src="/portal/versiones.js?v=1.5" defer></script>
 <style>
 /* Paleta institucional de Sipnology. Todo el portal se pinta con estas
    variables, así que el tema vive aquí y no repartido por el archivo. */
@@ -646,7 +646,6 @@ body.f2seg .nav-pane{display:none!important}body.f2seg #formBody{display:none}bo
 @media(min-width:821px){body:not([data-f2=home]) #f2atras{display:grid}}
 @media print{#f2lado,#f2abajo,#f2seg{display:none!important}.ws{margin:0!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-#tbCuenta{padding:6px 4px}#f2rol{font-size:11px;font-weight:700;letter-spacing:.3px;border-radius:6px;padding:3px 8px;margin-left:4px;background:var(--raised);color:var(--ink-2);white-space:nowrap}#f2rol.ad{background:#7c3aed;color:#fff}
 </style>
 </head>
 <body>
@@ -6699,7 +6698,7 @@ document.addEventListener('DOMContentLoaded', init);
    El navegador puede seguir usando una copia vieja del portal aunque ya
    se haya subido otra. Se compara la marca de esta copia con la del
    sitio publicado y, si difieren, se ofrece recargar.               */
-const VERSION_PORTAL = 'fde7cc3f66';
+const VERSION_PORTAL = '2e02183954';
 async function revisarVersion(){
   if(location.protocol === 'file:') return;
   try{
@@ -6858,8 +6857,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&F2.lista&
 
 /* el aviso de versión nueva ahora es el mismo de las demás plataformas (portal/versiones.js) */
 revisarVersion=async function(){};
-/* tipo de usuario junto al nombre y control de versiones (solo su dueño) */
-const f2Cuenta0=mostrarCuenta;mostrarCuenta=function(){f2Cuenta0();const c=cuentaActiva(),el=$('#tbCuenta');if(!el||!c)return;const m=String(c.username||'').trim().toLowerCase(),ad=getAdmins().some(a=>String(a).trim().toLowerCase()===m);let r=$('#f2rol');if(!r){r=document.createElement('span');r.id='f2rol';el.after(r);}r.textContent=ad?'ADMIN':'EMPLEADO';r.className=ad?'ad':'';r.title=ad?'Administrador':'Empleado';const d={app:'formatos',cuenta:m,nombre:c.name||m,rol:ad?'Administrador':'Empleado'};(window.SIPV=window.SIPV||[]).push({...d,el});(window.SIPV=window.SIPV||[]).push({...d,el:r});};
+/* botón y menú de usuario, iguales a los del Cotizador (portal/versiones.js) */
+async function f2Salir(){try{const a=cuentaActiva();localStorage.removeItem('sip_portal_sso');await _msalApp.logoutRedirect({account:a,postLogoutRedirectUri:location.origin+location.pathname});}catch(e){console.error(e);alert('No se pudo cerrar la sesión. Cierra el navegador para salir.');}}
+const f2Cuenta0=mostrarCuenta;mostrarCuenta=function(){f2Cuenta0();const c=cuentaActiva(),el=$('#tbCuenta');if(!el||!c)return;const m=String(c.username||'').trim().toLowerCase(),ad=getAdmins().some(a=>String(a).trim().toLowerCase()===m);let u=$('#f2usr');if(!u){u=document.createElement('span');u.id='f2usr';el.after(u);}
+  (window.SIPV=window.SIPV||[]).push({el:u,app:'formatos',cuenta:m,nombre:c.name||m,rol:ad?'Administrador':'Empleado',jefe:ad,oculta:[el],salir:f2Salir});};
 </script>
 </body>
 </html>
