@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.7.1/lib/msal-browser.min.js"></script>
    <script src="/portal/sso.js"></script>
-<meta name="sip-version" content="2026.12.30-V2.4"><script src="/portal/versiones.js?v=1.7" defer></script>
+<meta name="sip-version" content="2026.12.30-V2.5"><script src="/portal/versiones.js?v=1.7" defer></script>
 <style>
 /* Paleta institucional de Sipnology. Todo el portal se pinta con estas
    variables, así que el tema vive aquí y no repartido por el archivo. */
@@ -589,6 +589,13 @@ body.f2seg .nav-pane{display:none!important}body.f2seg #formBody{display:none}bo
 @media(min-width:821px){body:not([data-f2=home]) #f2atras{display:grid}}
 @media print{#f2lado,#f2abajo,#f2seg{display:none!important}.ws{margin:0!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* administración */
+.f3s{padding:18px 20px;margin-bottom:16px}.f3s h2{font-size:16px;font-weight:600}.f3s>p{color:var(--ink-3);font-size:13.5px;margin:3px 0 14px;max-width:70ch}.f3n{color:var(--ink-3);font-size:13px;margin:0 0 12px}
+.f3t{border:1px solid var(--line);border-radius:9px;margin-bottom:14px}.f3r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) 110px auto;gap:14px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}.f3r:first-child{border-top:0}.f3r .f2e{justify-self:start}.f3r small,.f3p small{display:block;color:var(--ink-3);font-size:12px;font-weight:400}.f3r.f3w{grid-template-columns:170px minmax(0,1fr);align-items:start}.f3w>b{padding-top:8px;font-weight:600}
+.f3c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.f3p{display:inline-flex;align-items:center;gap:4px;background:var(--raised);border:1px solid var(--line);border-radius:9px;padding:5px 6px 5px 11px;min-width:0;overflow-wrap:anywhere}.f3p b{font-size:13.5px;font-weight:600}.f3p button{width:32px;height:32px;display:grid;place-items:center;border-radius:7px;color:var(--ink-3)}.f3p button:hover{background:var(--hover);color:var(--err)}.f3p button .f2i{width:15px;height:15px}.f3p>span:only-child{padding-right:6px}
+.f3m{margin:0;min-height:40px;padding:0 6px}.f3a{display:flex;flex-wrap:wrap;gap:8px}.f3a input,.f3g input,.f3g select{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px;padding:8px 11px;width:100%}.f3a input{width:260px;min-height:36px}.f3g{display:grid;grid-template-columns:1fr 1.4fr 150px 150px auto;gap:10px;align-items:end}.f3g label{font-size:13px;font-weight:500;min-width:0}.f3g label input:not([type=hidden]),.f3g select{margin-top:5px;font-weight:400}
+@media(max-width:980px){.f3g{grid-template-columns:1fr 1fr}.f3g .btn{grid-column:1/-1}}@media(max-width:820px){.f3s{padding:16px 14px}.f3r,.f3r.f3w{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.f3r.f3w{grid-template-columns:minmax(0,1fr)}.f3r .btn{grid-column:2;grid-row:1}.f3a,.f3a input{width:100%}}
 </style>
 </head>
 <body>
@@ -6244,7 +6251,7 @@ document.addEventListener('DOMContentLoaded', init);
    El navegador puede seguir usando una copia vieja del portal aunque ya
    se haya subido otra. Se compara la marca de esta copia con la del
    sitio publicado y, si difieren, se ofrece recargar.               */
-const VERSION_PORTAL = 'a22f1a2258';
+const VERSION_PORTAL = 'a5b6b5e3c3';
 async function revisarVersion(){
   if(location.protocol === 'file:') return;
   try{
@@ -6307,7 +6314,7 @@ function f2Resumen(j,x,carpeta){const m=metaLegado((j._meta||{}).formato,Object.
   const g=n=>{const r=filas.find(r=>r[0]===n);return r&&r[1]?String(r[1]):'';},monto=(filas.find(r=>/onto solicitado|nticipo solicitado/.test(r[0]))||[])[1]||'';
   const de=({vacaciones:[g('Período'),g('Días autorizados')&&g('Días autorizados')+' días'],viaticos:[g('Cliente'),g('Fechas'),/^Reembolso/.test(monto)?'Reembolso':monto],capacitacion:[g('Curso')||g('Examen')||g('Material')||g('Formación'),monto],licencia:[g('Aplicativo'),monto],seguridad:[g('Equipo')],responsiva:[g('Equipo'),g('Tipo de asignación')]}[id]||filas.map(r=>r[1])).filter(Boolean).join(' · ');
   const e=m.estado||'Completa',t={'Por autorizar':m.entregadaEn,'Autorizada':m.autorizadaEn||m.entregadaEn,'Completa':m.completadaEn,'Devuelta':m.decididaEn,'Rechazada':m.decididaEn}[e]||x.lastModifiedDateTime;
-  const r={id:x.id,fmt:id,folio:m.folio||'',nom:String(d.solicitante||'').trim()||'Sin nombre',por:f2low(m.entregadaPor),jefe:FORMATOS[id].sinJefe?'':f2low(d.jefeCorreo),e,t,de};
+  const r={id:x.id,fmt:id,folio:m.folio||'',nom:String(d.solicitante||'').trim()||'Sin nombre',por:f2low(m.entregadaPor),jefe:FORMATOS[id].sinJefe?'':f2low(d.jefeCorreo),e,t,de,av:m.avisoAdminEnviado,m:x.lastModifiedDateTime};
   if(!FORMATOS[id].sinJefe&&d.nombres&&f2Mia(r))r.p=F2_PK.reduce((o,k)=>(d[k]&&(o[k]=d[k]),o),{});return r;}
 const F2_PK=['nombres','apPaterno','apMaterno','area','puesto','jefeNombre','jefeCorreo','fechaIngreso'];
 /* Las enviadas antes de registrar el correo se reconocen por el nombre de la cuenta */
@@ -6405,7 +6412,75 @@ revisarVersion=async function(){};
 /* botón y menú de usuario, iguales a los del Cotizador (portal/versiones.js) */
 async function f2Salir(){try{const a=cuentaActiva();localStorage.removeItem('sip_portal_sso');await _msalApp.logoutRedirect({account:a,postLogoutRedirectUri:location.origin+location.pathname});}catch(e){console.error(e);alert('No se pudo cerrar la sesión. Cierra el navegador para salir.');}}
 const f2Cuenta0=mostrarCuenta;mostrarCuenta=function(){f2Cuenta0();const c=cuentaActiva(),el=$('#tbCuenta');if(!el||!c)return;const m=String(c.username||'').trim().toLowerCase(),ad=getAdmins().some(a=>String(a).trim().toLowerCase()===m);let u=$('#f2usr');if(!u){u=document.createElement('span');u.id='f2usr';el.after(u);}
-  (window.SIPV=window.SIPV||[]).push({el:u,app:'formatos',cuenta:m,nombre:c.name||m,rol:ad?'Administrador':'Empleado',jefe:ad,oculta:[el],salir:f2Salir});};
+  (window.SIPV=window.SIPV||[]).push({el:u,app:'formatos',cuenta:m,nombre:c.name||m,rol:ad?'Administrador':'Empleado',jefe:ad,plat:f3SoyP(),oculta:[el],salir:f2Salir,diag:F3_DIAG});};
+/* ==================== Formatos · administradores y suplentes ====================
+   Fuente única: SharePoint, Solicitudes/Sistema. Solo los administradores de las plataformas pueden escribir
+   _admins_formatos.json; los titulares pueden escribir _suplentes_formatos.json. Lo hace cumplir SharePoint, no esta pantalla. */
+const F3_BASE={v:1,principales:['fernando.fernandez@sipnology.com.mx','leonardo.montes@sipnology.com.mx'],formatos:{vacaciones:['miriam.gutierrez@sipnology.com.mx'],viaticos:RESPONSABLES_ADMIN.slice(),capacitacion:RESPONSABLES_ADMIN.slice(),licencia:RESPONSABLES_ADMIN.slice(),responsiva:RESPONSABLES_ADMIN.slice(),seguridad:RESPONSABLES_ADMIN.slice()},nombres:{'fernando.fernandez@sipnology.com.mx':'Fernando Fernandez','leonardo.montes@sipnology.com.mx':'Leonardo Montes','miriam.gutierrez@sipnology.com.mx':'Miriam Gutierrez','sahira.bermudez@sipnology.com.mx':'Sahira Bermudez'}};
+const F3={a:F3_BASE,s:[],ea:'',es:'',t:0,ok:false,form:'',msg:'',gente:{}},F3_F=['vacaciones','viaticos','capacitacion','licencia','responsiva','seguridad'];
+const F3_A='Sistema/_admins_formatos.json',F3_S='Sistema/_suplentes_formatos.json',F3_CORREO=/^[a-z0-9._%+-]+@sipnology\.com\.mx$/;
+const f3Hoy=()=>hoyISO(),f3Lista=l=>[...new Set((Array.isArray(l)?l:[]).map(f2low).filter(x=>F3_CORREO.test(x)))];
+const f3Tit=id=>f3Lista((F3.a.formatos||{})[id]),f3Activa=s=>s.del<=f3Hoy()&&f3Hoy()<=s.al;
+const f3Sup=tit=>f3Lista(F3.s.filter(s=>f3Activa(s)&&tit.includes(f2low(s.titular))).map(s=>s.suplente));
+const f3Todos=()=>f3Lista(F3_F.flatMap(f3Tit)),f3Pri=()=>f3Lista(F3.a.principales),f3SoyP=()=>f3Pri().includes(f2yo()),f3SoyT=()=>f3Todos().includes(f2yo());
+const f3Nom=c=>(F3.a.nombres||{})[c]||F3.gente[c]||c.split('@')[0].split('.').map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(' ');
+/* el motor pregunta por aquí: ya no se usa nada guardado en el navegador */
+const f3De=id=>{const t=f3Tit(id);return f3Lista([...f3Pri(),...t,...f3Sup(t)]);};
+getAdmins=()=>f3Lista([...f3Pri(),...f3Todos(),...f3Sup(f3Todos())]);
+getAvisos=id=>{const t=f3Tit(id);return f3Lista([...t,...f3Sup(t)]);};
+esAdmin=()=>{const y=f2yo();return !!y&&(S.fmt?f3De(S.fmt.id):getAdmins()).includes(y);};
+['responsiva','seguridad'].forEach(id=>Object.defineProperty(FORMATOS[id],'acceso',{get:()=>f3De(id),configurable:true}));
+try{localStorage.removeItem(ADMINS_KEY);localStorage.removeItem(AVISOS_KEY);}catch(e){}
+async function f3Leer(b,ruta,H){const r=await fetch(`${b}/root:/${ruta}`,{headers:H});if(r.status===404)return null;if(!r.ok)throw new Error('SharePoint respondió '+r.status);const x=await r.json(),u=x['@microsoft.graph.downloadUrl'];const c=await (u?fetch(u,{cache:'no-store'}):fetch(`${b}/items/${x.id}/content`,{headers:H}));if(!c.ok)throw new Error('SharePoint respondió '+c.status);return {j:await c.json(),e:x.eTag};}
+async function f3Cargar(){try{const cfg=getGraphCfg(),H={Authorization:'Bearer '+await graphToken(cfg,{soloSilencioso:true})},b=`https://graph.microsoft.com/v1.0/drives/${await graphDrive(cfg,H)}`,[a,s]=await Promise.all([f3Leer(b,F3_A,H),f3Leer(b,F3_S,H)]);
+    if(a&&a.j&&a.j.formatos&&f3Lista(a.j.principales).length){F3.a=a.j;F3.ea=a.e;}F3.s=s&&Array.isArray(s.j.suplencias)?s.j.suplencias:[];F3.es=s?s.e:'';F3.ok=true;F3.t=Date.now();F3.b=b;}
+  catch(e){console.warn('administradores',e);}}
+async function f3Guardar(ruta,obj,etag){const H={Authorization:'Bearer '+await graphToken(getGraphCfg()),'Content-Type':'application/json'};if(etag)H['If-Match']=etag;
+  const r=await fetch(`${F3.b}/root:/${ruta}:/content`,{method:'PUT',headers:H,body:JSON.stringify(obj,null,1)});
+  if(r.status===412||r.status===409){await f3Cargar();throw new Error('alguien más hizo un cambio al mismo tiempo. Ya ves la lista actual: repite el tuyo');}if(r.status===403)throw new Error('SharePoint no permite el cambio con tu cuenta');if(!r.ok)throw new Error('SharePoint respondió '+r.status);await f3Cargar();}
+/* antes de mandar un aviso se vuelve a leer la lista, por si cambió mientras la página estaba abierta */
+const f3etapa=guardarEnEtapa;guardarEnEtapa=async function(){if(location.protocol!=='file:'&&Date.now()-F3.t>12e4)await f3Cargar();return f3etapa.apply(this,arguments);};
+const f3sesion=exigirSesion;exigirSesion=async function(){const r=await f3sesion();if(location.protocol!=='file:'){await f3Cargar();mostrarCuenta();if(S.fmt){renderForm();sincronizarCabecera();}else f2Pinta();}return r;};
+async function f3Gente(){if(F3.gl)return;F3.gl=true;F2.filas.forEach(r=>{if(r.por&&F3_CORREO.test(r.por))F3.gente[r.por]=F3.gente[r.por]||r.nom;});
+  try{const cfg=getGraphCfg(),H={Authorization:'Bearer '+await graphToken(cfg,{soloSilencioso:true})},s=await f2Json(`https://graph.microsoft.com/v1.0/sites/${cfg.host}:${cfg.sitePath}`,H);let u=`https://graph.microsoft.com/v1.0/sites/${s.id}/lists/User%20Information%20List/items?$expand=fields($select=Title,EMail)&$top=500`;const j=await f2Json(u,H);(j.value||[]).forEach(x=>{const c=f2low((x.fields||{}).EMail);if(F3_CORREO.test(c)&&x.fields.Title)F3.gente[c]=x.fields.Title;});if(F2.v==='adm')f2Pinta();}catch(e){console.warn('personas',e);}}
+/* ---------- menú ---------- */
+const f3nav=f2Nav;f2Nav=function(){f3nav();const n=$('#f2nav'),c=n.querySelector('[data-f2a=cfg]'),ve=f3SoyP()||f3SoyT();if(c&&!f3SoyP())c.remove();
+  if(ve){const b=document.createElement('button');b.className='f2n '+(document.body.dataset.f2==='home'&&F2.v==='adm'?'on':'');b.dataset.f2v='adm';b.innerHTML=F3_I+'Administración';const r=n.querySelector('[data-f2a=repo]');r?r.after(b):n.append(b);const m=document.createElement('button');m.className=document.body.dataset.f2==='home'&&F2.v==='adm'?'on':'';m.dataset.f2v='adm';m.innerHTML=F3_I+'Admin.';$('#f2abajo').lastElementChild.before(m);}};
+const F3_I='<svg class="f2i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.6 2.6-6 6-6s6 2.4 6 6M16 5.2a3.2 3.2 0 010 6M17.5 14.4c2.2.7 3.5 2.7 3.5 5.6"/></svg>';
+/* ---------- pantalla ---------- */
+const f3pinta=f2Pinta;f2Pinta=function(){if(document.body.dataset.f2==='home'&&F2.v==='adm'){if(f3SoyP()||f3SoyT()){f3Pantalla();f2Nav();return;}F2.v='mias';}f3pinta();};
+const f3vista=f2Vista;f2Vista=function(v){if(v==='adm'){F3.form='';F3.msg='';f3Cargar().then(()=>F2.v==='adm'&&f2Pinta());f3Gente();}f3vista(v);};
+const f3Chip=(c,q)=>`<span class="f3p"><span><b>${esc(f3Nom(c))}</b><small>${esc(c)}</small></span>${q?`<button data-f3x="${esc(q)}" data-c="${esc(c)}" aria-label="Quitar a ${esc(f3Nom(c))}" title="Quitar">${f2i('x')}</button>`:''}</span>`;
+const f3Alta=(k,txt)=>F3.form===k?`<form class="f3a" data-f3f="${k}"><input name="c" list="f3l" type="text" autocomplete="off" placeholder="Nombre o correo" aria-label="${txt}" required><button class="btn btn-p btn-sm">Agregar</button><button type="button" class="btn btn-s btn-sm" data-f3o="">Cancelar</button></form>`:`<button class="f2lk f3m" data-f3o="${k}">${txt}</button>`;
+function f3Pantalla(){const P=f3SoyP(),y=f2yo(),pr=f3Pri(),tit=f3Todos(),mio=s=>P||f2low(s.titular)===y,sup=F3.s.filter(mio).filter(s=>s.al>=f3Hoy()).sort((a,b)=>a.del.localeCompare(b.del)),op=P?tit:[y],hoy=f3Hoy();
+  $('#f2home').innerHTML=`<div class="f2h"><div><h1>Administración</h1><p>${P?'Quién revisa, completa y recibe los avisos de cada formato.':'Deja a alguien en tu lugar cuando salgas de vacaciones o con permiso.'}</p></div></div>${F3.ok?'':'<div class="f2av" role="alert">No se pudo leer la lista de SharePoint. Ves la de respaldo y no se puede cambiar.<button class="btn btn-s btn-sm" data-f3r="1">Reintentar</button></div>'}${F3.msg?`<div class="f2av" role="alert">${esc(F3.msg)}</div>`:''}
+  <section class="f2c f3s"><h2>Suplentes</h2><p>El suplente se suma al titular: los dos reciben los avisos y los dos pueden completar solicitudes mientras dure la suplencia.</p>${sup.length?`<div class="f3t">${sup.map(s=>`<div class="f3r"><span><b>${esc(f3Nom(f2low(s.suplente)))}</b><small>Suple a ${esc(f3Nom(f2low(s.titular)))}</small></span><span>${f2Fecha(s.del+'T12:00')} al ${f2Fecha(s.al+'T12:00')}</span><span class="f2e ${f3Activa(s)?'e3':'e1'}">${f3Activa(s)?'Activa':'Programada'}</span><button class="btn btn-s btn-sm" data-f3q="${esc(s.id)}">Terminar</button></div>`).join('')}</div>`:'<p class="f3n">No hay suplencias activas ni programadas.</p>'}
+  <form class="f3g" data-f3f="sup"><label>Titular${op.length>1?`<select name="t">${op.map(c=>`<option value="${esc(c)}">${esc(f3Nom(c))}</option>`).join('')}</select>`:`<input value="${esc(f3Nom(op[0]||y))}" disabled><input type="hidden" name="t" value="${esc(op[0]||y)}">`}</label><label>Suplente<input name="c" list="f3l" autocomplete="off" placeholder="Nombre o correo" required></label><label>Desde<input type="date" name="del" value="${hoy}" min="${hoy}" required></label><label>Hasta<input type="date" name="al" min="${hoy}" required></label><button class="btn btn-p" ${F3.ok?'':'disabled'}>Agregar suplente</button></form></section>
+  ${P?`<section class="f2c f3s"><h2>Titulares por formato</h2><p>Reciben el aviso cuando el jefe autoriza y dan el visto bueno. Cada formato necesita al menos uno.</p><div class="f3t">${F3_F.map(id=>{const t=f3Tit(id);return `<div class="f3r f3w"><b>${esc(f2n(id))}</b><div class="f3c">${t.map(c=>f3Chip(c,t.length>1&&F3.ok?id:'')).join('')}${F3.ok?f3Alta(id,'Agregar titular'):''}</div></div>`;}).join('')}</div></section>
+  <section class="f2c f3s"><h2>Administradores de las plataformas</h2><p>Ven todas las solicitudes, pueden completarlas y son los únicos que cambian estas listas. No reciben los avisos, salvo que también sean titulares.</p><div class="f3c">${pr.map(c=>f3Chip(c,pr.length>1&&F3.ok&&c!==y?'pri':'')).join('')}${F3.ok?f3Alta('pri','Agregar administrador'):''}</div></section>${F3.a.act?`<p class="f3n">Último cambio: ${esc(f3Nom(f2low(F3.a.act.por)))}, ${f2Fecha(F3.a.act.en)}.</p>`:''}`:''}
+  <p class="f3n">El permiso para ver las solicitudes en SharePoint se actualiza en unos 15 minutos después de cada cambio.</p><datalist id="f3l">${Object.entries({...F3.gente,...(F3.a.nombres||{})}).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>`<option value="${esc(n)} · ${esc(c)}">`).join('')}</datalist>`;const f=document.querySelector('.f3a input');if(f)f.focus();}
+function f3Persona(v){v=f2low(v);const m=v.match(/[a-z0-9._%+-]+@sipnology\.com\.mx/);if(m)return m[0];const q=f2norm(v),l=Object.entries({...F3.gente,...(F3.a.nombres||{})}).filter(([c,n])=>f2norm(n)===q||c.split('@')[0]===q);if(l.length===1)return l[0][0];throw new Error('Elige a la persona de la lista o escribe su correo @sipnology.com.mx.');}
+async function f3Hace(btn,f,ok){if(F3.oc)return;F3.oc=true;F3.msg='';if(btn)btn.disabled=true;try{await f();F3.form='';toast(ok,'ok',5000);}catch(e){const x=/^Elige|^La |^Esa /.test(e.message);if(!x)console.warn(e);F3.msg=x?e.message:'No se guardó el cambio: '+e.message+'.';}finally{F3.oc=false;if(btn)btn.disabled=false;mostrarCuenta();f2Pinta();}}
+const f3Nota=(q,d)=>{if(window.SIPD)SIPD.anota(q,d);};
+const f3GA=(cambia,quien,nota)=>{const a=JSON.parse(JSON.stringify(F3.a));cambia(a);if(quien){a.nombres=a.nombres||{};a.nombres[quien]=f3Nom(quien);}a.act={por:f2yo(),en:new Date().toISOString()};return f3Guardar(F3_A,a,F3.ea).then(()=>f3Nota('Administradores',nota));};
+const f3GS=(l,nota)=>f3Guardar(F3_S,{v:1,suplencias:l,act:{por:f2yo(),en:new Date().toISOString()}},F3.es).then(()=>f3Nota('Suplencias',nota));
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-f3f]');if(!f)return;e.preventDefault();const k=f.dataset.f3f,b=f.querySelector('.btn-p'),v=new FormData(f);
+  if(k==='sup')return void f3Hace(b,async()=>{const t=f2low(v.get('t')),c=f3Persona(v.get('c')),del=v.get('del'),al=v.get('al');if(!f3SoyP()&&t!==f2yo())throw new Error('solo puedes nombrar a tu propio suplente');if(c===t)throw new Error('La persona suplente debe ser distinta del titular.');if(al<del)throw new Error('La fecha final es anterior a la inicial.');if(F3.s.some(s=>f2low(s.titular)===t&&f2low(s.suplente)===c&&s.del<=al&&del<=s.al))throw new Error('Esa persona ya es suplente en esas fechas.');
+    const lim=new Date(Date.now()-365*864e5).toISOString().slice(0,10);await f3GS(F3.s.filter(s=>s.al>=lim).concat({id:Date.now().toString(36),titular:t,suplente:c,del,al,por:f2yo(),en:new Date().toISOString()}),`${f3Nom(c)} suple a ${f3Nom(t)} del ${del} al ${al}`);},'Suplencia guardada.');
+  f3Hace(b,async()=>{const c=f3Persona(v.get('c'));if(k==='pri'){if(f3Pri().includes(c))throw new Error('Esa persona ya está en la lista.');await f3GA(a=>a.principales=f3Lista([...a.principales,c]),c,`Alta de administrador: ${c}`);}
+    else{if(f3Tit(k).includes(c))throw new Error('Esa persona ya es titular de este formato.');await f3GA(a=>a.formatos[k]=f3Lista([...(a.formatos[k]||[]),c]),c,`Alta de titular en ${f2n(k)}: ${c}`);}},'Cambio guardado.');});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f3o],[data-f3x],[data-f3q],[data-f3r]');if(!b)return;const d=b.dataset;if(d.f3r)return void f3Cargar().then(f2Pinta);if(d.f3o!==undefined){F3.form=d.f3o;F3.msg='';return f2Pinta();}
+  if(d.f3q){const s=F3.s.find(x=>x.id===d.f3q);if(!s||!confirm(`¿Terminar la suplencia de ${f3Nom(f2low(s.suplente))}?`))return;return void f3Hace(b,()=>f3GS(F3.s.filter(x=>x.id!==s.id),`Termina la suplencia de ${f3Nom(f2low(s.suplente))} a ${f3Nom(f2low(s.titular))}`),'Suplencia terminada.');}
+  const c=d.c,k=d.f3x;if(!confirm(k==='pri'?`¿Quitar a ${f3Nom(c)} de los administradores de las plataformas?`:`¿Quitar a ${f3Nom(c)} de ${f2n(k)}? Dejará de recibir los avisos.`))return;
+  f3Hace(b,()=>f3GA(a=>{if(k==='pri')a.principales=f3Lista(a.principales).filter(x=>x!==c);else a.formatos[k]=f3Lista(a.formatos[k]).filter(x=>x!==c);const l=k==='pri'?a.principales:a.formatos[k];if(!l.length)throw new Error('debe quedar al menos una persona');},'',`Baja ${k==='pri'?'de administrador':'de titular en '+f2n(k)}: ${c}`),'Cambio guardado.');});
+/* ---------- diagnóstico y registros (portal/diagnostico.js) ---------- */
+const f3Tk=()=>graphToken(getGraphCfg(),{soloSilencioso:true}),f3Get=async u=>{const r=await fetch('https://graph.microsoft.com/v1.0'+u,{headers:{Authorization:'Bearer '+await f3Tk()}});if(!r.ok)throw new Error('SharePoint respondió '+r.status+'.');return r.json();};
+const F3_DIAG={sitio:'/sites/Formatos',token:f3Tk,ve:f3SoyP,pruebas:[
+  {n:'Solicitudes',f:async()=>{if(!F2.lista||F2.cargando)await f2Cargar();if(F2.error)throw new Error(F2.error);const v=F2.filas.filter(r=>f2Abre(r)&&f2Dias(r.t)>F2_TARDE).length;return [F2.aviso?'av':'ok',`${F2.filas.length} a tu alcance, ${v} con más de ${F2_TARDE} días en espera.${F2.aviso?' '+F2.aviso:''}`];}},
+  {n:'Administradores y suplentes',f:async()=>{await f3Cargar();if(!F3.ok)throw new Error('No se pudo leer la lista de SharePoint.');const n=F3.s.filter(f3Activa).length;return `${f3Todos().length} titulares, ${f3Pri().length} administradores y ${n===1?'1 suplente activo':n+' suplentes activos'}.`;}},
+  {n:'Avisos por correo',f:async()=>{const p=F2.filas.filter(r=>r.e==='Autorizada'&&r.av===0).length;return p?['av',`${p} ${p===1?'solicitud autorizada no pudo avisar':'solicitudes autorizadas no pudieron avisar'} a Administración. Ábrela y usa «Reenviar aviso».`]:'Sin avisos detenidos.';}},
+  {n:'Acceso por solicitud',f:async()=>{const l=F2.filas.filter(r=>Date.now()-new Date(r.m||r.t)>9e5).slice(0,12);let mal=0;for(const r of l){const j=await f3Get(`/drives/${F2.drive}/items/${r.id}/permissions?$select=id,inheritedFrom,grantedToV2`);if((j.value||[]).some(p=>/^Integrantes/i.test((((p.grantedToV2||{}).siteGroup)||{}).displayName||'')))mal++;}return mal?['mal',`${mal} de ${l.length} revisadas siguen abiertas para todos. Revisa en Power Automate el flujo «Formatos - Permisos de solicitudes».`]:`${l.length} revisadas: solo las ven quien la pidió, su jefe y los administradores.`;}}]};
+const f3etapa2=guardarEnEtapa;guardarEnEtapa=async function(e){const de=S.fmt?etapa():'',f=S.fmt&&f2n(S.fmt.id),r=await f3etapa2.apply(this,arguments);if(r&&de!==e)f3Nota({'Por autorizar':'Envió','Autorizada':S.fmt.sinJefe?'Envió':'Autorizó','Completa':'Completó','Devuelta':'Devolvió','Rechazada':'Rechazó'}[e]||e,`${f} · ${S.folio}`);return r;};
 </script>
 </body>
 </html>
